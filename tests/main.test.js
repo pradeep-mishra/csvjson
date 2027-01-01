@@ -109,6 +109,12 @@ describe('toSchemaObject with nested arrays of objects', function() {
 
 
 describe('toCSV', function() {
+  it('allows empty markers for mixed scalar and array answers', function() {
+    var data = [{question: 'a'}, {question: ['b', 'c']}];
+    var csv = csvjson.toCSV(data, {arrayDenote: '', objectDenote: ''});
+    expect(csv.trim().split(/\r?\n/)).to.deep.equal(['question', 'a', 'b;c']);
+    expect(csvjson.toCSV(data)).to.contain('question[]');
+  });
   it('should match output', function(done) {
       var result = csvjson.toCSV(fs.readFileSync(jsonCsv, { encoding : 'utf8'}));
       expect(result).to.be.an('string');

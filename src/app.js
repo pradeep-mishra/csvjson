@@ -176,8 +176,8 @@ function toCSV(data, opts){
     opts                = (opts || { });
     opts.delimiter      = (opts.delimiter || ',');
     opts.wrap           = (opts.wrap || '');
-    opts.arrayDenote    = (opts.arrayDenote && String(opts.arrayDenote).trim() ? opts.arrayDenote : '[]');
-    opts.objectDenote   = (opts.objectDenote && String(opts.objectDenote).trim() ? opts.objectDenote : '.');
+    opts.arrayDenote    = (opts.arrayDenote === '' || (opts.arrayDenote && String(opts.arrayDenote).trim()) ? opts.arrayDenote : '[]');
+    opts.objectDenote   = (opts.objectDenote === '' || (opts.objectDenote && String(opts.objectDenote).trim()) ? opts.objectDenote : '.');
     opts.detailedOutput = (typeof(opts.detailedOutput) !== "boolean" ? true : opts.detailedOutput);
     opts.headers        = String(opts.headers).toLowerCase();
     var csvJSON         = { };
